@@ -1,0 +1,49 @@
+#home-container {
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-rows: auto auto;
+  justify-content: center;
+  align-content: center;
+  justify-items: center;
+  align-items: center;
+  column-gap: clamp(40px, 9vw, 150px);
+  row-gap: clamp(24px, 6vh, 64px);
+}
+#logo-home .logo {
+  height: min(430px, 54vh, 42vw);
+  width: auto;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.25));
+}
+#grid-home {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+#grid-home .character-grid {
+  --tile-size: min(112px, 14vh, 9vw);
+}
+#buttons-home {
+  display: contents;
+}
+#buttons-home .btn-large {
+  width: min(280px, 100%);
+  min-width: 0;
+}
+
+#pills-home {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  width: 0;
+  min-width: 100%; /* as wide as the character grid, never wider */
+  position: relative;
+  top: -10px;
+}
+#pills-home .btn-chip {
+  white-space: nowrap;
+}
+#logo-home {
+  transform: translateY(20px);
+}
