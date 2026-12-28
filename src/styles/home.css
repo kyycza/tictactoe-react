@@ -47,3 +47,8 @@
 #logo-home {
   transform: translateY(20px);
 }
+
+.history-link {
+  text-decoration: none;
+  text-transform: uppercase;
+}
