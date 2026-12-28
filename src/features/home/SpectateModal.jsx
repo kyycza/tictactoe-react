@@ -1,0 +1,70 @@
+import { useState } from 'react';
+import { getRoom } from '../../api/roomApi.js';
+import mascotJoin from '../../assets/mascots/mascot-join.png';
+import CodeBoxes from '../../components/CodeBoxes.jsx';
+import FormField from '../../components/FormField.jsx';
+import Modal from '../../components/Modal.jsx';
+import StatusText from '../../components/StatusText.jsx';
+import { showToast } from '../../utils/toast.js';
+import { checkRoomCode } from '../../utils/validation.js';
+
+const NO_ROOM_MESSAGE = 'No room found. Please try again.';
+
+export default function SpectateModal({ onEnterRoom, onClose }) {
+  const [characters, setCharacters] = useState(['', '', '', '', '']);
+  const [codeError, setCodeError] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+
+  function handleCodeChange(nextCharacters) {
+    setCharacters(nextCharacters);
+    setCodeError('');
+  }
+
+  async function handleWatch() {
+    if (isLoading) return;
+    const code = characters.join('');
+    const error = checkRoomCode(code);
+    setCodeError(error);
+    if (error) return;
+
+    setIsLoading(true);
+    try {
+      const room = await getRoom(code);
+      if (room.status !== 'CLOSED') {
+        showToast("You're watching this game.");
+        onEnterRoom({ code, role: 'spectator', playerid: '' });
+        return;
+      }
+      setCodeError(NO_ROOM_MESSAGE);
+    } catch (error) {
+      if (error.status === 404) setCodeError(NO_ROOM_MESSAGE);
+      else showToast(error.message, 'error');
+    }
+    setIsLoading(false);
+  }
+
+  return (
+    <Modal
+      id="spectate-modal"
+      title="SPECTATE"
+      mascot={mascotJoin}
+      mascotClass="mascot-right mascot-behind"
+      onClose={onClose}
+      actions={
+        <button type="button" className="btn btn-primary" disabled={isLoading} onClick={handleWatch}>
+          WATCH GAME
+        </button>
+      }
+    >
+      <p className="form-message">Enter the room code to watch the game.</p>
+      <FormField label="Room code" inputId="room-code-0" error={codeError}>
+        <CodeBoxes characters={characters} hasFocus onChange={handleCodeChange} onEnter={handleWatch} />
+      </FormField>
+      {isLoading && (
+        <p className="form-message">
+          <StatusText text="Finding the game…" />
+        </p>
+      )}
+    </Modal>
+  );
+}

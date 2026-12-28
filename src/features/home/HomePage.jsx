@@ -5,6 +5,8 @@ import Icon from '../../components/Icon.jsx';
 import IconButton from '../../components/IconButton.jsx';
 import CreateRoomModal from './CreateRoomModal.jsx';
 import HowToPlayModal from './HowToPlayModal.jsx';
+import JoinRoomModal from './JoinRoomModal.jsx';
+import SpectateModal from './SpectateModal.jsx';
 
 export default function HomePage({ onTakeSeat, onCancelSeat, onEnterRoom }) {
   const [openModal, setOpenModal] = useState('');
@@ -48,6 +50,8 @@ export default function HomePage({ onTakeSeat, onCancelSeat, onEnterRoom }) {
           onClose={closeModal}
         />
       )}
+      {openModal === 'join' && <JoinRoomModal onEnterRoom={onEnterRoom} onClose={closeModal} />}
+      {openModal === 'spectate' && <SpectateModal onEnterRoom={onEnterRoom} onClose={closeModal} />}
       {openModal === 'howToPlay' && <HowToPlayModal onClose={closeModal} />}
     </>
   );
