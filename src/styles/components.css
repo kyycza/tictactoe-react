@@ -309,10 +309,9 @@ button.character-tile {
   background: var(--toast-background);
   color: #ffffff;
   box-shadow: var(--shadow);
-  animation: pop-in 0.2s ease-out;
-  transition:
-    opacity 0.3s,
-    transform 0.3s;
+    animation:
+    pop-in 0.2s ease-out,
+    toast-out 0.3s 2.8s forwards;
 }
 .toast-bar {
   width: 8px;
@@ -327,7 +326,9 @@ button.character-tile {
   font-size: 13px;
   line-height: 1.35;
 }
-.toast-hide {
-  opacity: 0;
-  transform: translateY(-8px);
+@keyframes toast-out {
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
 }
