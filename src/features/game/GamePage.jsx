@@ -11,6 +11,7 @@ import GamePlayerCard from './GamePlayerCard.jsx';
 import { getMoveError, getTurnText } from './gameMessages.js';
 import { playMove } from './playMove.js';
 import RestartButton from './RestartButton.jsx';
+import RoundResult from './RoundResult.jsx';
 import Scoreboard from './Scoreboard.jsx';
 
 export default function GamePage({ room, seat, runAction, onQuit }) {
@@ -73,6 +74,7 @@ export default function GamePage({ room, seat, runAction, onQuit }) {
       )}
 
       <Scoreboard room={room} role={role} />
+        <RoundResult room={room} seat={seat} runAction={runAction} onQuit={onQuit} />
     </main>
   );
 }
