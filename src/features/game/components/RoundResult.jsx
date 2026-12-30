@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { requestRematch } from '../../api/roomApi.js';
-import { getWinner } from '../../utils/room.js';
+import { requestRematch } from '../../../api/roomApi.js';
+import { getWinner } from '../../../utils/room.js';
 import ResultModal from './ResultModal.jsx';
 import SpectatorResultModal from './SpectatorResultModal.jsx';
 

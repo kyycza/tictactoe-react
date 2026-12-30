@@ -1,7 +1,7 @@
-import CharacterImage from '../../components/CharacterImage.jsx';
-import StatusText from '../../components/StatusText.jsx';
-import { getPlayer, getPlayerName, getWinner } from '../../utils/room.js';
-import { getCardStatus } from './gameMessages.js';
+import CharacterImage from '../../../components/CharacterImage.jsx';
+import StatusText from '../../../components/StatusText.jsx';
+import { getPlayer, getPlayerName, getWinner } from '../../../utils/room.js';
+import { getCardStatus } from '../helpers/gameMessages.js';
 
 export default function GamePlayerCard({ room, cardRole, role }) {
   const winner = getWinner(room);

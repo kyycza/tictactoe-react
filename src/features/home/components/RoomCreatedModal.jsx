@@ -1,9 +1,9 @@
-import mascotCreate from '../../assets/mascots/mascot-create.png';
-import CodeBoxes from '../../components/CodeBoxes.jsx';
-import Icon from '../../components/Icon.jsx';
-import IconButton from '../../components/IconButton.jsx';
-import Modal from '../../components/Modal.jsx';
-import { copyRoomCode } from '../../utils/copyRoomCode.js';
+import mascotCreate from '../../../assets/mascots/mascot-create.png';
+import CodeBoxes from '../../../components/CodeBoxes.jsx';
+import Icon from '../../../components/Icon.jsx';
+import IconButton from '../../../components/IconButton.jsx';
+import Modal from '../../../components/Modal.jsx';
+import { copyRoomCode } from '../../../utils/copyRoomCode.js';
 
 export default function RoomCreatedModal({ code, onBack, onEnter }) {
   return (

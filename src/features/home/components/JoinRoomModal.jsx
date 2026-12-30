@@ -1,13 +1,13 @@
 import { useState } from 'react';
-import { getRoom, joinRoom } from '../../api/roomApi.js';
-import mascotJoin from '../../assets/mascots/mascot-join.png';
-import CodeBoxes from '../../components/CodeBoxes.jsx';
-import FormField from '../../components/FormField.jsx';
-import Modal from '../../components/Modal.jsx';
-import NameField from '../../components/NameField.jsx';
-import StatusText from '../../components/StatusText.jsx';
-import { showToast } from '../../utils/toast.js';
-import { checkPlayerName, checkRoomCode } from '../../utils/validation.js';
+import { getRoom, joinRoom } from '../../../api/roomApi.js';
+import mascotJoin from '../../../assets/mascots/mascot-join.png';
+import CodeBoxes from '../../../components/CodeBoxes.jsx';
+import FormField from '../../../components/FormField.jsx';
+import Modal from '../../../components/Modal.jsx';
+import NameField from '../../../components/NameField.jsx';
+import StatusText from '../../../components/StatusText.jsx';
+import { showToast } from '../../../utils/toast.js';
+import { checkPlayerName, checkRoomCode } from '../../../utils/validation.js';
 
 export default function JoinRoomModal({ onEnterRoom, onClose }) {
   const [name, setName] = useState('');

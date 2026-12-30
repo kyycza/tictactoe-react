@@ -6,8 +6,8 @@ import { getPlayer, hasLostSeat } from '../../utils/room.js';
 import { showToast } from '../../utils/toast.js';
 import GamePage from '../game/GamePage.jsx';
 import LobbyPage from '../lobby/LobbyPage.jsx';
-import LeaveRoomModal from './LeaveRoomModal.jsx';
-import { getRoomNotices } from './roomNotices.js';
+import LeaveRoomModal from './components/LeaveRoomModal.jsx';
+import { getRoomNotices } from './helpers/roomNotices.js';
 
 const RELOAD_TIME_MS = 1000;
 

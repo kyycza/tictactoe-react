@@ -1,5 +1,5 @@
-import { otherRole } from '../../utils/gameLogic.js';
-import { getPlayer, getPlayerName, getWinner } from '../../utils/room.js';
+import { otherRole } from '../../../utils/gameLogic.js';
+import { getPlayer, getPlayerName, getWinner } from '../../../utils/room.js';
 
 export function getMoveError(room, role, index) {
   if (role === 'spectator') return "You're watching this game, so you can't place a mark.";

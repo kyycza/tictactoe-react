@@ -1,4 +1,4 @@
-import { getPlayerName, getWinner } from '../../utils/room.js';
+import { getPlayerName, getWinner } from '../../../utils/room.js';
 
 export default function Scoreboard({ room, role }) {
   const youBadge = <span className="you-badge you-badge-dark">YOU</span>;

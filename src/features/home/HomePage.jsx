@@ -3,10 +3,10 @@ import logo from '../../assets/logo.png';
 import CharacterPicker from '../../components/CharacterPicker.jsx';
 import Icon from '../../components/Icon.jsx';
 import IconButton from '../../components/IconButton.jsx';
-import CreateRoomModal from './CreateRoomModal.jsx';
-import HowToPlayModal from './HowToPlayModal.jsx';
-import JoinRoomModal from './JoinRoomModal.jsx';
-import SpectateModal from './SpectateModal.jsx';
+import CreateRoomModal from './components/CreateRoomModal.jsx';
+import HowToPlayModal from './components/HowToPlayModal.jsx';
+import JoinRoomModal from './components/JoinRoomModal.jsx';
+import SpectateModal from './components/SpectateModal.jsx';
 
 export default function HomePage({ onTakeSeat, onCancelSeat, onEnterRoom }) {
   const [openModal, setOpenModal] = useState('');

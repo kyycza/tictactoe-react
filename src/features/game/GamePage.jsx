@@ -6,13 +6,13 @@ import StatusText from '../../components/StatusText.jsx';
 import { getPlayerColors } from '../../utils/characters.js';
 import { getWinner } from '../../utils/room.js';
 import { showToast } from '../../utils/toast.js';
-import Board from './Board.jsx';
-import GamePlayerCard from './GamePlayerCard.jsx';
-import { getMoveError, getTurnText } from './gameMessages.js';
-import { playMove } from './playMove.js';
-import RestartButton from './RestartButton.jsx';
-import RoundResult from './RoundResult.jsx';
-import Scoreboard from './Scoreboard.jsx';
+import Board from './components/Board.jsx';
+import GamePlayerCard from './components/GamePlayerCard.jsx';
+import { getMoveError, getTurnText } from './helpers/gameMessages.js';
+import { playMove } from './helpers/playMove.js';
+import RestartButton from './components/RestartButton.jsx';
+import RoundResult from './components/RoundResult.jsx';
+import Scoreboard from './components/Scoreboard.jsx';
 
 export default function GamePage({ room, seat, runAction, onQuit }) {
   const { code, role } = seat;
@@ -74,7 +74,7 @@ export default function GamePage({ room, seat, runAction, onQuit }) {
       )}
 
       <Scoreboard room={room} role={role} />
-        <RoundResult room={room} seat={seat} runAction={runAction} onQuit={onQuit} />
+      <RoundResult room={room} seat={seat} runAction={runAction} onQuit={onQuit} />
     </main>
   );
 }

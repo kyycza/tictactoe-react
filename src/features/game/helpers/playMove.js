@@ -1,8 +1,8 @@
-import { saveMove } from '../../api/gameApi.js';
-import { getRoom } from '../../api/roomApi.js';
-import { formatDateSave } from '../../utils/gameRecord.js';
-import { getPlayer } from '../../utils/room.js';
-import { saveGameInfo } from '../../utils/storage.js';
+import { saveMove } from '../../../api/gameApi.js';
+import { getRoom } from '../../../api/roomApi.js';
+import { formatDateSave } from '../../../utils/gameRecord.js';
+import { getPlayer } from '../../../utils/room.js';
+import { saveGameInfo } from '../../../utils/storage.js';
 
 export async function playMove(room, seat, index) {
   await saveMove({

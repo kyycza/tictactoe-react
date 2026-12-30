@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { createRoom, leaveRoom } from '../../api/roomApi.js';
-import mascotCreate from '../../assets/mascots/mascot-create.png';
-import Modal from '../../components/Modal.jsx';
-import NameField from '../../components/NameField.jsx';
-import StatusText from '../../components/StatusText.jsx';
-import { showToast } from '../../utils/toast.js';
-import { checkPlayerName } from '../../utils/validation.js';
+import { createRoom, leaveRoom } from '../../../api/roomApi.js';
+import mascotCreate from '../../../assets/mascots/mascot-create.png';
+import Modal from '../../../components/Modal.jsx';
+import NameField from '../../../components/NameField.jsx';
+import StatusText from '../../../components/StatusText.jsx';
+import { showToast } from '../../../utils/toast.js';
+import { checkPlayerName } from '../../../utils/validation.js';
 import RoomCreatedModal from './RoomCreatedModal.jsx';
 
 export default function CreateRoomModal({ onTakeSeat, onCancelSeat, onEnterRoom, onClose }) {

@@ -1,5 +1,5 @@
-import Modal from '../../components/Modal.jsx';
-import { getPlayer, getPlayerName, hasLostSeat } from '../../utils/room.js';
+import Modal from '../../../components/Modal.jsx';
+import { getPlayer, getPlayerName, hasLostSeat } from '../../../utils/room.js';
 
 function getMessage(room, seat) {
   if (!room) return 'This room no longer exists.';

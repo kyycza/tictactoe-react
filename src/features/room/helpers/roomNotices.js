@@ -1,4 +1,4 @@
-import { getOpponentName, getPlayer, getPlayerName } from '../../utils/room.js';
+import { getOpponentName, getPlayer, getPlayerName } from '../../../utils/room.js';
 
 function success(text) {
   return { text, type: 'success' };

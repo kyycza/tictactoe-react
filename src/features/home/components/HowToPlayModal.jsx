@@ -1,5 +1,5 @@
-import mascotHowToPlay from '../../assets/mascots/mascot-howtoplay.png';
-import Modal from '../../components/Modal.jsx';
+import mascotHowToPlay from '../../../assets/mascots/mascot-howtoplay.png';
+import Modal from '../../../components/Modal.jsx';
 
 const STEPS = [
   {

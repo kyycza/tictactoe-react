@@ -1,4 +1,4 @@
-import { getPlayer, getPlayerName, getWinner } from '../../utils/room.js';
+import { getPlayer, getPlayerName, getWinner } from '../../../utils/room.js';
 import Square from './Square.jsx';
 
 export default function Board({ room, role, shakingIndex, onSquareClick, onShakeEnd }) {

@@ -1,9 +1,9 @@
-import questionMark from '../../assets/question-mark.png';
-import CharacterImage from '../../components/CharacterImage.jsx';
-import Icon from '../../components/Icon.jsx';
-import StatusText from '../../components/StatusText.jsx';
-import { getCharacter } from '../../utils/characters.js';
-import { showToast } from '../../utils/toast.js';
+import questionMark from '../../../assets/question-mark.png';
+import CharacterImage from '../../../components/CharacterImage.jsx';
+import Icon from '../../../components/Icon.jsx';
+import StatusText from '../../../components/StatusText.jsx';
+import { getCharacter } from '../../../utils/characters.js';
+import { showToast } from '../../../utils/toast.js';
 
 export default function LobbyPlayerCard({ player, label, isMine, onReady }) {
   const character = player ? getCharacter(player.character) : null;

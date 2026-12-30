@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import { getRoom } from '../../api/roomApi.js';
-import mascotJoin from '../../assets/mascots/mascot-join.png';
-import CodeBoxes from '../../components/CodeBoxes.jsx';
-import FormField from '../../components/FormField.jsx';
-import Modal from '../../components/Modal.jsx';
-import StatusText from '../../components/StatusText.jsx';
-import { showToast } from '../../utils/toast.js';
-import { checkRoomCode } from '../../utils/validation.js';
+import { getRoom } from '../../../api/roomApi.js';
+import mascotJoin from '../../../assets/mascots/mascot-join.png';
+import CodeBoxes from '../../../components/CodeBoxes.jsx';
+import FormField from '../../../components/FormField.jsx';
+import Modal from '../../../components/Modal.jsx';
+import StatusText from '../../../components/StatusText.jsx';
+import { showToast } from '../../../utils/toast.js';
+import { checkRoomCode } from '../../../utils/validation.js';
 
 const NO_ROOM_MESSAGE = 'No room found. Please try again.';
 

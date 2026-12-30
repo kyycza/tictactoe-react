@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { restartRound } from '../../api/roomApi.js';
-import ConfirmModal from '../../components/ConfirmModal.jsx';
-import Icon from '../../components/Icon.jsx';
-import { isBoardEmpty } from '../../utils/gameLogic.js';
-import { getWinner } from '../../utils/room.js';
-import { showToast } from '../../utils/toast.js';
+import { restartRound } from '../../../api/roomApi.js';
+import ConfirmModal from '../../../components/ConfirmModal.jsx';
+import Icon from '../../../components/Icon.jsx';
+import { isBoardEmpty } from '../../../utils/gameLogic.js';
+import { getWinner } from '../../../utils/room.js';
+import { showToast } from '../../../utils/toast.js';
 
 export default function RestartButton({ room, seat, runAction }) {
   const [isAsking, setIsAsking] = useState(false);

@@ -1,4 +1,4 @@
-import CharacterImage from '../../components/CharacterImage.jsx';
+import CharacterImage from '../../../components/CharacterImage.jsx';
 
 export default function Square({ mark, character, label, isWin, isShaking, onSquareClick, onShakeEnd }) {
   let className = 'square';

@@ -6,8 +6,8 @@ import StatusText from '../../components/StatusText.jsx';
 import { otherRole } from '../../utils/gameLogic.js';
 import { getPlayer } from '../../utils/room.js';
 import { showToast } from '../../utils/toast.js';
-import LobbyPlayerCard from './LobbyPlayerCard.jsx';
-import { getLobbyHint, getPickError, getReadyError, getStartError } from './lobbyMessages.js';
+import LobbyPlayerCard from './components/LobbyPlayerCard.jsx';
+import { getLobbyHint, getPickError, getReadyError, getStartError } from './helpers/lobbyMessages.js';
 
 export default function LobbyPage({ room, seat, runAction, onBack }) {
   const { code, role, playerid } = seat;

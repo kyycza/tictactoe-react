@@ -1,12 +1,12 @@
-import mascotDraw from '../../assets/mascots/mascot-draw.png';
-import mascotLose from '../../assets/mascots/mascot-lose.png';
-import mascotLoseStreak from '../../assets/mascots/mascot-losestreak.png';
-import mascotWin from '../../assets/mascots/mascot-win.png';
-import CharacterImage from '../../components/CharacterImage.jsx';
-import Modal from '../../components/Modal.jsx';
-import StatusText from '../../components/StatusText.jsx';
-import { getPlayer, getWinner } from '../../utils/room.js';
-import { getRematchText } from './gameMessages.js';
+import mascotDraw from '../../../assets/mascots/mascot-draw.png';
+import mascotLose from '../../../assets/mascots/mascot-lose.png';
+import mascotLoseStreak from '../../../assets/mascots/mascot-losestreak.png';
+import mascotWin from '../../../assets/mascots/mascot-win.png';
+import CharacterImage from '../../../components/CharacterImage.jsx';
+import Modal from '../../../components/Modal.jsx';
+import StatusText from '../../../components/StatusText.jsx';
+import { getPlayer, getWinner } from '../../../utils/room.js';
+import { getRematchText } from '../helpers/gameMessages.js';
 
 const LOSE_STREAK = 3;
 

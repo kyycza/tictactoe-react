@@ -1,4 +1,4 @@
-import ConfirmModal from '../../components/ConfirmModal.jsx';
+import ConfirmModal from '../../../components/ConfirmModal.jsx';
 
 function getTexts(role, code, isInGame) {
   if (isInGame && role === 'spectator') {

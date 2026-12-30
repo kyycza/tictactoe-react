@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { markAway } from './api/roomApi.js';
 import ToastStack from './components/ToastStack.jsx';
 import HomePage from './features/home/HomePage.jsx';
-import RoomEndedModal from './features/room/RoomEndedModal.jsx';
+import RoomEndedModal from './features/room/components/RoomEndedModal.jsx';
 import RoomPage from './features/room/RoomPage.jsx';
 import { clearSeat, getSavedSeat, saveSeat } from './utils/storage.js';
 
