@@ -5,7 +5,7 @@ import mascotWin from '../../../assets/mascots/mascot-win.png';
 import CharacterImage from '../../../components/CharacterImage.jsx';
 import Modal from '../../../components/Modal.jsx';
 import StatusText from '../../../components/StatusText.jsx';
-import { getPlayer, getWinner } from '../../../utils/room.js';
+import { getPlayer, getWinner } from '../../../utils/roomHelpers.js';
 import { getRematchText } from '../helpers/gameMessages.js';
 
 const LOSE_STREAK = 3;
@@ -37,16 +37,16 @@ const RESULTS = {
   },
 };
 
-function getResultType(winner, role, loseStreak) {
+function getResultType(winner, myRole, loseStreak) {
   if (winner === 'draw') return 'draw';
-  if (winner === role) return 'win';
+  if (winner === myRole) return 'win';
   return loseStreak >= LOSE_STREAK ? 'loseStreak' : 'lose';
 }
 
-export default function ResultModal({ room, role, loseStreak, onPlayAgain, onQuit }) {
+export default function ResultModal({ room, myRole, loseStreak, onPlayAgain, onQuit }) {
   const winner = getWinner(room);
-  const result = RESULTS[getResultType(winner, role, loseStreak)];
-  const isWaiting = getPlayer(room, role).rematch;
+  const result = RESULTS[getResultType(winner, myRole, loseStreak)];
+  const isWaiting = getPlayer(room, myRole).rematch;
 
   const actions = (
     <>
@@ -75,12 +75,12 @@ export default function ResultModal({ room, role, loseStreak, onPlayAgain, onQui
             <CharacterImage id={room.playerO.character} />
           </>
         ) : (
-          <CharacterImage id={getPlayer(room, role).character} />
+          <CharacterImage id={getPlayer(room, myRole).character} />
         )}
       </div>
       <p className="modal-message result-message">{result.message}</p>
       <p className="result-status" aria-live="polite">
-        <StatusText text={getRematchText(room, role)} />
+        <StatusText text={getRematchText(room, myRole)} />
       </p>
     </Modal>
   );

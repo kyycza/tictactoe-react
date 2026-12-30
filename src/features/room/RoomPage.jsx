@@ -2,16 +2,16 @@ import { useEffect, useState } from 'react';
 import { getRoom, leaveRoom, markBack } from '../../api/roomApi.js';
 import IconButton from '../../components/IconButton.jsx';
 import StatusText from '../../components/StatusText.jsx';
-import { getPlayer, hasLostSeat } from '../../utils/room.js';
+import { getPlayer, wasRemovedFromRoom } from '../../utils/roomHelpers.js';
 import { showToast } from '../../utils/toast.js';
 import GamePage from '../game/GamePage.jsx';
 import LobbyPage from '../lobby/LobbyPage.jsx';
 import LeaveRoomModal from './components/LeaveRoomModal.jsx';
-import { getRoomNotices } from './helpers/roomNotices.js';
+import { getRoomChangeMessages } from './helpers/roomChangeMessages.js';
 
 const RELOAD_TIME_MS = 1000;
 
-export default function RoomPage({ seat, onExit, onEnded }) {
+export default function RoomPage({ currentUser, onExit, onRoomEnded }) {
   const [rooms, setRooms] = useState({ room: null, previousRoom: null });
   const [reloadCount, setReloadCount] = useState(0);
   const [isLeaving, setIsLeaving] = useState(false);
@@ -24,10 +24,10 @@ export default function RoomPage({ seat, onExit, onEnded }) {
 
     async function loadRoom() {
       try {
-        const nextRoom = await getRoom(seat.code);
+        const nextRoom = await getRoom(currentUser.roomCode);
         if (!isActive) return;
-        if (nextRoom.status === 'CLOSED' || hasLostSeat(nextRoom, seat)) {
-          onEnded({ room: nextRoom });
+        if (nextRoom.status === 'CLOSED' || wasRemovedFromRoom(nextRoom, currentUser)) {
+          onRoomEnded(nextRoom);
           return;
         }
 
@@ -35,12 +35,12 @@ export default function RoomPage({ seat, onExit, onEnded }) {
         if (hasError) showToast('Reconnected to the game server.');
         hasError = false;
 
-        const me = getPlayer(nextRoom, seat.role);
-        if (seat.role !== 'spectator' && me.away) await markBack(seat.code, seat.playerid);
+        const me = getPlayer(nextRoom, currentUser.role);
+        if (currentUser.role !== 'spectator' && me.away) await markBack(currentUser.roomCode, currentUser.playerid);
       } catch (error) {
         if (!isActive) return;
         if (error.status === 404) {
-          onEnded({ room: null });
+          onRoomEnded({ status: 'NOT_FOUND' });
           return;
         }
         if (!hasError) showToast(`${error.message} Retrying…`, 'error');
@@ -54,12 +54,14 @@ export default function RoomPage({ seat, onExit, onEnded }) {
       isActive = false;
       clearTimeout(timer);
     };
-  }, [seat, reloadCount, onEnded]);
+  }, [currentUser, reloadCount, onRoomEnded]);
 
   useEffect(() => {
     if (!room) return;
-    getRoomNotices(previousRoom, room, seat.role).forEach((notice) => showToast(notice.text, notice.type));
-  }, [room, previousRoom, seat]);
+    getRoomChangeMessages(previousRoom, room, currentUser.role).forEach((message) =>
+      showToast(message.text, message.type),
+    );
+  }, [room, previousRoom, currentUser]);
 
   useEffect(() => {
     function handleHashChange() {
@@ -72,9 +74,9 @@ export default function RoomPage({ seat, onExit, onEnded }) {
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
-  async function runAction(action) {
+  async function updateRoom(sendUpdate) {
     try {
-      const nextRoom = await action();
+      const nextRoom = await sendUpdate();
       const isNewRound = nextRoom.round > room.round;
       setRooms({ room: nextRoom, previousRoom: isNewRound ? room : nextRoom });
       setReloadCount((count) => count + 1);
@@ -86,13 +88,13 @@ export default function RoomPage({ seat, onExit, onEnded }) {
   }
 
   async function handleLeave() {
-    if (seat.role === 'spectator') {
+    if (currentUser.role === 'spectator') {
       onExit();
       return;
     }
     try {
-      const nextRoom = await leaveRoom(seat.code, seat.playerid);
-      if (room.gameid) onEnded({ room: nextRoom });
+      const nextRoom = await leaveRoom(currentUser.roomCode, currentUser.playerid);
+      if (room.gameid) onRoomEnded(nextRoom);
       else onExit();
     } catch (error) {
       showToast(error.message, 'error');
@@ -114,13 +116,13 @@ export default function RoomPage({ seat, onExit, onEnded }) {
   return (
     <>
       {room.gameid ? (
-        <GamePage room={room} seat={seat} runAction={runAction} onQuit={() => setIsLeaving(true)} />
+        <GamePage room={room} currentUser={currentUser} updateRoom={updateRoom} onQuit={() => setIsLeaving(true)} />
       ) : (
-        <LobbyPage room={room} seat={seat} runAction={runAction} onBack={() => setIsLeaving(true)} />
+        <LobbyPage room={room} currentUser={currentUser} updateRoom={updateRoom} onBack={() => setIsLeaving(true)} />
       )}
       {isLeaving && (
         <LeaveRoomModal
-          seat={seat}
+          currentUser={currentUser}
           isInGame={room.gameid !== null}
           onConfirm={handleLeave}
           onCancel={() => setIsLeaving(false)}

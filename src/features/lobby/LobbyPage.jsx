@@ -1,20 +1,20 @@
 import { pickCharacter, startGame, toggleReady } from '../../api/roomApi.js';
 import CharacterPicker from '../../components/CharacterPicker.jsx';
 import IconButton from '../../components/IconButton.jsx';
-import RoomChip from '../../components/RoomChip.jsx';
+import RoomCodeButton from '../../components/RoomCodeButton.jsx';
 import StatusText from '../../components/StatusText.jsx';
-import { otherRole } from '../../utils/gameLogic.js';
-import { getPlayer } from '../../utils/room.js';
+import { getOpponentRole } from '../../utils/gameLogic.js';
+import { getPlayer } from '../../utils/roomHelpers.js';
 import { showToast } from '../../utils/toast.js';
 import LobbyPlayerCard from './components/LobbyPlayerCard.jsx';
 import { getLobbyHint, getPickError, getReadyError, getStartError } from './helpers/lobbyMessages.js';
 
-export default function LobbyPage({ room, seat, runAction, onBack }) {
-  const { code, role, playerid } = seat;
-  const isSpectator = role === 'spectator';
-  const me = isSpectator ? null : getPlayer(room, role);
-  const opponent = isSpectator ? null : getPlayer(room, otherRole(role));
-  const startError = getStartError(room, role);
+export default function LobbyPage({ room, currentUser, updateRoom, onBack }) {
+  const { roomCode, role: myRole, playerid } = currentUser;
+  const isSpectator = myRole === 'spectator';
+  const me = isSpectator ? null : getPlayer(room, myRole);
+  const opponent = isSpectator ? null : getPlayer(room, getOpponentRole(myRole));
+  const startError = getStartError(room, myRole);
 
   function getPickedIds() {
     if (me) return [me.character];
@@ -24,7 +24,7 @@ export default function LobbyPage({ room, seat, runAction, onBack }) {
   function handlePick(character) {
     const error = getPickError(me, opponent, character);
     if (error) showToast(error, 'error');
-    else if (me.character !== character.id) runAction(() => pickCharacter(code, playerid, character.id));
+    else if (me.character !== character.id) updateRoom(() => pickCharacter(roomCode, playerid, character.id));
   }
 
   async function handleReady() {
@@ -34,13 +34,13 @@ export default function LobbyPage({ room, seat, runAction, onBack }) {
       return;
     }
     const wasReady = me.ready;
-    const isSaved = await runAction(() => toggleReady(code, playerid));
+    const isSaved = await updateRoom(() => toggleReady(roomCode, playerid));
     if (isSaved && wasReady) showToast('You can pick a different character now.');
   }
 
   function handleStart() {
     if (startError) showToast(startError, 'error');
-    else runAction(() => startGame(code, playerid));
+    else updateRoom(() => startGame(roomCode, playerid));
   }
 
   return (
@@ -48,10 +48,10 @@ export default function LobbyPage({ room, seat, runAction, onBack }) {
       <div className="top-bar">
         <IconButton icon="back" text="BACK" className="btn-glass" onClick={onBack} />
         <h1 className="title-pill">GAME LOBBY</h1>
-        <RoomChip code={code} />
+        <RoomCodeButton roomCode={roomCode} />
       </div>
       <div className="lobby-middle">
-        <LobbyPlayerCard player={room.playerX} label="HOST" isMine={role === 'X'} onReady={handleReady} />
+        <LobbyPlayerCard player={room.playerX} label="HOST" isMine={myRole === 'X'} onReady={handleReady} />
         <div className="grid-frame">
           <CharacterPicker
             pickedIds={getPickedIds()}
@@ -60,10 +60,10 @@ export default function LobbyPage({ room, seat, runAction, onBack }) {
             onPick={handlePick}
           />
         </div>
-        <LobbyPlayerCard player={room.playerO} label="PLAYER 2" isMine={role === 'O'} onReady={handleReady} />
+        <LobbyPlayerCard player={room.playerO} label="PLAYER 2" isMine={myRole === 'O'} onReady={handleReady} />
       </div>
       <p className="hint" aria-live="polite">
-        <StatusText text={getLobbyHint(room, role)} />
+        <StatusText text={getLobbyHint(room, myRole)} />
       </p>
       <button
         id="start-lobby"
@@ -72,7 +72,7 @@ export default function LobbyPage({ room, seat, runAction, onBack }) {
         aria-disabled={startError !== ''}
         onClick={handleStart}
       >
-        <StatusText text={role === 'X' ? 'START GAME' : 'WAITING FOR HOST…'} />
+        <StatusText text={myRole === 'X' ? 'START GAME' : 'WAITING FOR HOST…'} />
       </button>
     </main>
   );

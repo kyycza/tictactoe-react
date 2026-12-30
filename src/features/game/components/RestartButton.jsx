@@ -3,10 +3,10 @@ import { restartRound } from '../../../api/roomApi.js';
 import ConfirmModal from '../../../components/ConfirmModal.jsx';
 import Icon from '../../../components/Icon.jsx';
 import { isBoardEmpty } from '../../../utils/gameLogic.js';
-import { getWinner } from '../../../utils/room.js';
+import { getWinner } from '../../../utils/roomHelpers.js';
 import { showToast } from '../../../utils/toast.js';
 
-export default function RestartButton({ room, seat, runAction }) {
+export default function RestartButton({ room, currentUser, updateRoom }) {
   const [isAsking, setIsAsking] = useState(false);
   const isFinished = getWinner(room) !== '';
   const canRestart = !isFinished && !isBoardEmpty(room.board);
@@ -19,7 +19,7 @@ export default function RestartButton({ room, seat, runAction }) {
 
   async function handleConfirm() {
     setIsAsking(false);
-    const isSaved = await runAction(() => restartRound(seat.code, seat.playerid));
+    const isSaved = await updateRoom(() => restartRound(currentUser.roomCode, currentUser.playerid));
     if (isSaved) showToast('Round restarted.');
   }
 

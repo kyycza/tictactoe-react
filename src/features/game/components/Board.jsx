@@ -1,15 +1,15 @@
-import { getPlayer, getPlayerName, getWinner } from '../../../utils/room.js';
+import { getPlayer, getPlayerName, getWinner } from '../../../utils/roomHelpers.js';
 import Square from './Square.jsx';
 
-export default function Board({ room, role, shakingIndex, onSquareClick, onShakeEnd }) {
-  const canPlay = getWinner(room) === '' && room.turn === role;
+export default function Board({ room, myRole, shakingSquare, onSquareClick, onShakeEnd }) {
+  const canPlay = getWinner(room) === '' && room.turn === myRole;
 
   let className = 'board';
   if (canPlay) className += ' can-play';
   if (room.winLine.length > 0) className += ' has-winner';
 
   return (
-    <div className={className} data-preview={canPlay ? role : ''} aria-label="Game board">
+    <div className={className} data-preview={canPlay ? myRole : ''} aria-label="Game board">
       {room.board.map((mark, index) => (
         <Square
           key={index}
@@ -17,7 +17,7 @@ export default function Board({ room, role, shakingIndex, onSquareClick, onShake
           character={mark ? getPlayer(room, mark).character : ''}
           label={`Square ${index + 1}, ${mark ? getPlayerName(room, mark) : 'empty'}`}
           isWin={room.winLine.includes(index)}
-          isShaking={index === shakingIndex}
+          isShaking={index === shakingSquare}
           onSquareClick={() => onSquareClick(index)}
           onShakeEnd={onShakeEnd}
         />

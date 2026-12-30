@@ -8,7 +8,7 @@ import HowToPlayModal from './components/HowToPlayModal.jsx';
 import JoinRoomModal from './components/JoinRoomModal.jsx';
 import SpectateModal from './components/SpectateModal.jsx';
 
-export default function HomePage({ onTakeSeat, onCancelSeat, onEnterRoom }) {
+export default function HomePage({ onRoomCreated, onRoomCancelled, onEnterRoom }) {
   const [openModal, setOpenModal] = useState('');
 
   function closeModal() {
@@ -44,8 +44,8 @@ export default function HomePage({ onTakeSeat, onCancelSeat, onEnterRoom }) {
 
       {openModal === 'create' && (
         <CreateRoomModal
-          onTakeSeat={onTakeSeat}
-          onCancelSeat={onCancelSeat}
+          onRoomCreated={onRoomCreated}
+          onRoomCancelled={onRoomCancelled}
           onEnterRoom={onEnterRoom}
           onClose={closeModal}
         />

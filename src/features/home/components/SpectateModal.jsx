@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { getRoom } from '../../../api/roomApi.js';
 import mascotJoin from '../../../assets/mascots/mascot-join.png';
-import CodeBoxes from '../../../components/CodeBoxes.jsx';
 import FormField from '../../../components/FormField.jsx';
 import Modal from '../../../components/Modal.jsx';
+import RoomCodeInput from '../../../components/RoomCodeInput.jsx';
 import StatusText from '../../../components/StatusText.jsx';
 import { showToast } from '../../../utils/toast.js';
 import { checkRoomCode } from '../../../utils/validation.js';
@@ -11,28 +11,28 @@ import { checkRoomCode } from '../../../utils/validation.js';
 const NO_ROOM_MESSAGE = 'No room found. Please try again.';
 
 export default function SpectateModal({ onEnterRoom, onClose }) {
-  const [characters, setCharacters] = useState(['', '', '', '', '']);
+  const [codeLetters, setCodeLetters] = useState(['', '', '', '', '']);
   const [codeError, setCodeError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
-  function handleCodeChange(nextCharacters) {
-    setCharacters(nextCharacters);
+  function handleCodeChange(nextCodeLetters) {
+    setCodeLetters(nextCodeLetters);
     setCodeError('');
   }
 
   async function handleWatch() {
     if (isLoading) return;
-    const code = characters.join('');
-    const error = checkRoomCode(code);
+    const roomCode = codeLetters.join('');
+    const error = checkRoomCode(roomCode);
     setCodeError(error);
     if (error) return;
 
     setIsLoading(true);
     try {
-      const room = await getRoom(code);
+      const room = await getRoom(roomCode);
       if (room.status !== 'CLOSED') {
         showToast("You're watching this game.");
-        onEnterRoom({ code, role: 'spectator', playerid: '' });
+        onEnterRoom({ roomCode, role: 'spectator', playerid: '' });
         return;
       }
       setCodeError(NO_ROOM_MESSAGE);
@@ -58,7 +58,7 @@ export default function SpectateModal({ onEnterRoom, onClose }) {
     >
       <p className="form-message">Enter the room code to watch the game.</p>
       <FormField label="Room code" inputId="room-code-0" error={codeError}>
-        <CodeBoxes characters={characters} hasFocus onChange={handleCodeChange} onEnter={handleWatch} />
+        <RoomCodeInput codeLetters={codeLetters} hasFocus onChange={handleCodeChange} onEnter={handleWatch} />
       </FormField>
       {isLoading && (
         <p className="form-message">

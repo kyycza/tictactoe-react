@@ -1,10 +1,10 @@
-import { getPlayerName, getWinner } from '../../../utils/room.js';
+import { getPlayerName, getWinner } from '../../../utils/roomHelpers.js';
 
-export default function Scoreboard({ room, role }) {
+export default function Scoreboard({ room, myRole }) {
   const youBadge = <span className="you-badge you-badge-dark">YOU</span>;
 
-  function getSideClass(sideRole) {
-    const isDim = getWinner(room) === '' && room.turn !== sideRole;
+  function getSideClass(playerRole) {
+    const isDim = getWinner(room) === '' && room.turn !== playerRole;
     return `score-side ${isDim ? 'is-dim' : ''}`;
   }
 
@@ -13,7 +13,7 @@ export default function Scoreboard({ room, role }) {
       <div className={getSideClass('X')} data-role="X">
         <span className="score-name-group">
           <span className="score-name">{getPlayerName(room, 'X')}</span>
-          {role === 'X' && youBadge}
+          {myRole === 'X' && youBadge}
         </span>
         <strong>{room.scoreX}</strong>
       </div>
@@ -24,7 +24,7 @@ export default function Scoreboard({ room, role }) {
       <div className={getSideClass('O')} data-role="O">
         <strong>{room.scoreO}</strong>
         <span className="score-name-group">
-          {role === 'O' && youBadge}
+          {myRole === 'O' && youBadge}
           <span className="score-name">{getPlayerName(room, 'O')}</span>
         </span>
       </div>

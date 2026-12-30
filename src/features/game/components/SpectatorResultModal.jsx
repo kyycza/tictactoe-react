@@ -1,6 +1,6 @@
 import CharacterImage from '../../../components/CharacterImage.jsx';
 import Modal from '../../../components/Modal.jsx';
-import { getPlayerName, getWinner } from '../../../utils/room.js';
+import { getPlayerName, getWinner } from '../../../utils/roomHelpers.js';
 
 export default function SpectatorResultModal({ room, onLeave, onClose }) {
   const winner = getWinner(room);

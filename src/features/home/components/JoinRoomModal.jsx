@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { getRoom, joinRoom } from '../../../api/roomApi.js';
 import mascotJoin from '../../../assets/mascots/mascot-join.png';
-import CodeBoxes from '../../../components/CodeBoxes.jsx';
 import FormField from '../../../components/FormField.jsx';
 import Modal from '../../../components/Modal.jsx';
-import NameField from '../../../components/NameField.jsx';
+import PlayerNameInput from '../../../components/PlayerNameInput.jsx';
+import RoomCodeInput from '../../../components/RoomCodeInput.jsx';
 import StatusText from '../../../components/StatusText.jsx';
 import { showToast } from '../../../utils/toast.js';
 import { checkPlayerName, checkRoomCode } from '../../../utils/validation.js';
@@ -12,7 +12,7 @@ import { checkPlayerName, checkRoomCode } from '../../../utils/validation.js';
 export default function JoinRoomModal({ onEnterRoom, onClose }) {
   const [name, setName] = useState('');
   const [nameError, setNameError] = useState('');
-  const [characters, setCharacters] = useState(['', '', '', '', '']);
+  const [codeLetters, setCodeLetters] = useState(['', '', '', '', '']);
   const [codeError, setCodeError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
@@ -21,24 +21,24 @@ export default function JoinRoomModal({ onEnterRoom, onClose }) {
     setNameError('');
   }
 
-  function handleCodeChange(nextCharacters) {
-    setCharacters(nextCharacters);
+  function handleCodeChange(nextCodeLetters) {
+    setCodeLetters(nextCodeLetters);
     setCodeError('');
   }
 
   async function handleJoin() {
     if (isLoading) return;
-    const code = characters.join('');
+    const roomCode = codeLetters.join('');
     const newNameError = checkPlayerName(name);
-    const newCodeError = checkRoomCode(code);
+    const newCodeError = checkRoomCode(roomCode);
     setNameError(newNameError);
     setCodeError(newCodeError);
     if (newNameError || newCodeError) return;
 
     setIsLoading(true);
     try {
-      const seat = await takeSeat(code);
-      onEnterRoom(seat);
+      const newUser = await joinOrWatchRoom(roomCode);
+      onEnterRoom(newUser);
     } catch (error) {
       if (error.status === 404) setCodeError('No room found. Please try again.');
       else if (error.status === 400) setNameError(error.details);
@@ -47,14 +47,14 @@ export default function JoinRoomModal({ onEnterRoom, onClose }) {
     }
   }
 
-  async function takeSeat(code) {
-    const room = await getRoom(code);
+  async function joinOrWatchRoom(roomCode) {
+    const room = await getRoom(roomCode);
     if (room.status !== 'CLOSED' && room.playerO) {
       showToast("This room is full, so you're watching the game.");
-      return { code, role: 'spectator', playerid: '' };
+      return { roomCode, role: 'spectator', playerid: '' };
     }
-    const joinedRoom = await joinRoom(code, name.trim());
-    return { code, role: 'O', playerid: joinedRoom.playerO.playerid };
+    const joinedRoom = await joinRoom(roomCode, name.trim());
+    return { roomCode, role: 'O', playerid: joinedRoom.playerO.playerid };
   }
 
   return (
@@ -70,9 +70,9 @@ export default function JoinRoomModal({ onEnterRoom, onClose }) {
         </button>
       }
     >
-      <NameField value={name} error={nameError} onChange={handleNameChange} onEnter={handleJoin} />
+      <PlayerNameInput value={name} error={nameError} onChange={handleNameChange} onEnter={handleJoin} />
       <FormField label="Room code" inputId="room-code-0" error={codeError}>
-        <CodeBoxes characters={characters} onChange={handleCodeChange} onEnter={handleJoin} />
+        <RoomCodeInput codeLetters={codeLetters} onChange={handleCodeChange} onEnter={handleJoin} />
       </FormField>
       {isLoading && (
         <p className="form-message">

@@ -4,42 +4,42 @@ export function createRoom(playerName) {
   return post('/rooms', { playerName });
 }
 
-export function getRoom(code) {
-  return get(`/rooms/${code}`);
+export function getRoom(roomCode) {
+  return get(`/rooms/${roomCode}`);
 }
 
-export function joinRoom(code, playerName) {
-  return post(`/rooms/${code}/join`, { playerName });
+export function joinRoom(roomCode, playerName) {
+  return post(`/rooms/${roomCode}/join`, { playerName });
 }
 
-export function pickCharacter(code, playerid, character) {
-  return post(`/rooms/${code}/players/${playerid}/character`, { character });
+export function pickCharacter(roomCode, playerid, character) {
+  return post(`/rooms/${roomCode}/players/${playerid}/character`, { character });
 }
 
-export function toggleReady(code, playerid) {
-  return post(`/rooms/${code}/players/${playerid}/ready`);
+export function toggleReady(roomCode, playerid) {
+  return post(`/rooms/${roomCode}/players/${playerid}/ready`);
 }
 
-export function startGame(code, playerid) {
-  return post(`/rooms/${code}/players/${playerid}/start`);
+export function startGame(roomCode, playerid) {
+  return post(`/rooms/${roomCode}/players/${playerid}/start`);
 }
 
-export function restartRound(code, playerid) {
-  return post(`/rooms/${code}/players/${playerid}/restart`);
+export function restartRound(roomCode, playerid) {
+  return post(`/rooms/${roomCode}/players/${playerid}/restart`);
 }
 
-export function requestRematch(code, playerid) {
-  return post(`/rooms/${code}/players/${playerid}/rematch`);
+export function requestRematch(roomCode, playerid) {
+  return post(`/rooms/${roomCode}/players/${playerid}/rematch`);
 }
 
-export function leaveRoom(code, playerid) {
-  return post(`/rooms/${code}/players/${playerid}/leave`);
+export function leaveRoom(roomCode, playerid) {
+  return post(`/rooms/${roomCode}/players/${playerid}/leave`);
 }
 
-export function markAway(code, playerid) {
-  postWhileClosing(`/rooms/${code}/players/${playerid}/away`);
+export function markAway(roomCode, playerid) {
+  postWhileClosing(`/rooms/${roomCode}/players/${playerid}/away`);
 }
 
-export function markBack(code, playerid) {
-  return post(`/rooms/${code}/players/${playerid}/back`);
+export function markBack(roomCode, playerid) {
+  return post(`/rooms/${roomCode}/players/${playerid}/back`);
 }

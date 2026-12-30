@@ -2,17 +2,17 @@ import { useState } from 'react';
 import { createRoom, leaveRoom } from '../../../api/roomApi.js';
 import mascotCreate from '../../../assets/mascots/mascot-create.png';
 import Modal from '../../../components/Modal.jsx';
-import NameField from '../../../components/NameField.jsx';
+import PlayerNameInput from '../../../components/PlayerNameInput.jsx';
 import StatusText from '../../../components/StatusText.jsx';
 import { showToast } from '../../../utils/toast.js';
 import { checkPlayerName } from '../../../utils/validation.js';
 import RoomCreatedModal from './RoomCreatedModal.jsx';
 
-export default function CreateRoomModal({ onTakeSeat, onCancelSeat, onEnterRoom, onClose }) {
+export default function CreateRoomModal({ onRoomCreated, onRoomCancelled, onEnterRoom, onClose }) {
   const [name, setName] = useState('');
   const [nameError, setNameError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [seat, setSeat] = useState(null);
+  const [currentUser, setCurrentUser] = useState(null);
 
   function handleNameChange(value) {
     setName(value);
@@ -28,9 +28,9 @@ export default function CreateRoomModal({ onTakeSeat, onCancelSeat, onEnterRoom,
     setIsLoading(true);
     try {
       const room = await createRoom(name.trim());
-      const newSeat = { code: room.code, role: 'X', playerid: room.playerX.playerid };
-      setSeat(newSeat);
-      onTakeSeat(newSeat);
+      const newUser = { roomCode: room.code, role: 'X', playerid: room.playerX.playerid };
+      setCurrentUser(newUser);
+      onRoomCreated(newUser);
     } catch (error) {
       showToast(error.message, 'error');
     }
@@ -38,14 +38,20 @@ export default function CreateRoomModal({ onTakeSeat, onCancelSeat, onEnterRoom,
   }
 
   function handleCancel() {
-    leaveRoom(seat.code, seat.playerid).catch((error) => showToast(error.message, 'error'));
-    showToast(`Room ${seat.code} was cancelled.`, 'error');
-    setSeat(null);
-    onCancelSeat();
+    leaveRoom(currentUser.roomCode, currentUser.playerid).catch((error) => showToast(error.message, 'error'));
+    showToast(`Room ${currentUser.roomCode} was cancelled.`, 'error');
+    setCurrentUser(null);
+    onRoomCancelled();
   }
 
-  if (seat) {
-    return <RoomCreatedModal code={seat.code} onBack={handleCancel} onEnter={() => onEnterRoom(seat)} />;
+  if (currentUser) {
+    return (
+      <RoomCreatedModal
+        roomCode={currentUser.roomCode}
+        onBack={handleCancel}
+        onEnter={() => onEnterRoom(currentUser)}
+      />
+    );
   }
 
   return (
@@ -61,7 +67,7 @@ export default function CreateRoomModal({ onTakeSeat, onCancelSeat, onEnterRoom,
         </button>
       }
     >
-      <NameField value={name} error={nameError} onChange={handleNameChange} onEnter={handleCreate} />
+      <PlayerNameInput value={name} error={nameError} onChange={handleNameChange} onEnter={handleCreate} />
       {isLoading && (
         <p className="form-message">
           <StatusText text="Creating your room…" />

@@ -1,4 +1,4 @@
-import { otherRole } from './gameLogic.js';
+import { getOpponentRole } from './gameLogic.js';
 
 const WINNERS = { X_WON: 'X', O_WON: 'O', DRAW: 'draw', UNFINISHED: '' };
 const DEFAULT_NAMES = { X: 'Player 1', O: 'Player 2' };
@@ -12,16 +12,16 @@ export function getPlayerName(room, role) {
   return player ? player.playerName : DEFAULT_NAMES[role];
 }
 
-export function getOpponentName(room, role) {
-  return role === 'spectator' ? 'A player' : getPlayerName(room, otherRole(role));
+export function getOpponentName(room, myRole) {
+  return myRole === 'spectator' ? 'A player' : getPlayerName(room, getOpponentRole(myRole));
 }
 
 export function getWinner(room) {
   return WINNERS[room.result];
 }
 
-export function hasLostSeat(room, seat) {
-  if (seat.role === 'spectator') return false;
-  const player = getPlayer(room, seat.role);
-  return !player || player.playerid !== seat.playerid;
+export function wasRemovedFromRoom(room, currentUser) {
+  if (currentUser.role === 'spectator') return false;
+  const player = getPlayer(room, currentUser.role);
+  return !player || player.playerid !== currentUser.playerid;
 }

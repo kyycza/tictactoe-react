@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 const TOAST_TIME_MS = 3100;
 const MAX_TOASTS = 2;
 
-export default function ToastStack() {
+export default function ToastMessages() {
   const [toasts, setToasts] = useState([]);
 
   useEffect(() => {

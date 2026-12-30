@@ -1,40 +1,40 @@
 import { useState } from 'react';
 import Icon from '../../components/Icon.jsx';
 import IconButton from '../../components/IconButton.jsx';
-import RoomChip from '../../components/RoomChip.jsx';
+import RoomCodeButton from '../../components/RoomCodeButton.jsx';
 import StatusText from '../../components/StatusText.jsx';
 import { getPlayerColors } from '../../utils/characters.js';
-import { getWinner } from '../../utils/room.js';
+import { getWinner } from '../../utils/roomHelpers.js';
 import { showToast } from '../../utils/toast.js';
 import Board from './components/Board.jsx';
 import GamePlayerCard from './components/GamePlayerCard.jsx';
-import { getMoveError, getTurnText } from './helpers/gameMessages.js';
-import { playMove } from './helpers/playMove.js';
 import RestartButton from './components/RestartButton.jsx';
 import RoundResult from './components/RoundResult.jsx';
 import Scoreboard from './components/Scoreboard.jsx';
+import { getMoveError, getTurnText } from './helpers/gameMessages.js';
+import { playMove } from './helpers/playMove.js';
 
-export default function GamePage({ room, seat, runAction, onQuit }) {
-  const { code, role } = seat;
+export default function GamePage({ room, currentUser, updateRoom, onQuit }) {
+  const { roomCode, role: myRole } = currentUser;
   const [isSaving, setIsSaving] = useState(false);
-  const [shakingIndex, setShakingIndex] = useState(null);
+  const [shakingSquare, setShakingSquare] = useState(null);
 
-  const isSpectator = role === 'spectator';
+  const isSpectator = myRole === 'spectator';
   const isFinished = getWinner(room) !== '';
   const colors = getPlayerColors(room.playerX.character, room.playerO.character);
 
   async function handleSquareClick(index) {
     if (isSaving) return;
-    const error = getMoveError(room, role, index);
+    const error = getMoveError(room, myRole, index);
     if (error) {
       showToast(error, 'error');
-      setShakingIndex(index);
+      setShakingSquare(index);
       return;
     }
 
     setIsSaving(true);
-    const isSaved = await runAction(() => playMove(room, seat, index));
-    if (!isSaved) setShakingIndex(index);
+    const isSaved = await updateRoom(() => playMove(room, currentUser, index));
+    if (!isSaved) setShakingSquare(index);
     setIsSaving(false);
   }
 
@@ -43,25 +43,25 @@ export default function GamePage({ room, seat, runAction, onQuit }) {
       <div className="top-bar">
         <IconButton icon="quit" text={isSpectator ? 'STOP WATCHING' : 'QUIT'} className="btn-glass" onClick={onQuit} />
         <h1 className="title-pill">ROUND {room.round}</h1>
-        <RoomChip code={code} />
+        <RoomCodeButton roomCode={roomCode} />
       </div>
 
       <p id="turn-game" className="turn-pill" data-role={isFinished ? '' : room.turn} aria-live="polite">
-        <StatusText text={getTurnText(room, role)} />
+        <StatusText text={getTurnText(room, myRole)} />
       </p>
 
       <div className="game-middle">
-        <GamePlayerCard room={room} cardRole="X" role={role} />
+        <GamePlayerCard room={room} playerRole="X" myRole={myRole} />
         <div className="grid-frame">
           <Board
             room={room}
-            role={role}
-            shakingIndex={shakingIndex}
+            myRole={myRole}
+            shakingSquare={shakingSquare}
             onSquareClick={handleSquareClick}
-            onShakeEnd={() => setShakingIndex(null)}
+            onShakeEnd={() => setShakingSquare(null)}
           />
         </div>
-        <GamePlayerCard room={room} cardRole="O" role={role} />
+        <GamePlayerCard room={room} playerRole="O" myRole={myRole} />
       </div>
 
       {isSpectator ? (
@@ -70,11 +70,11 @@ export default function GamePage({ room, seat, runAction, onQuit }) {
           You're watching
         </span>
       ) : (
-        <RestartButton room={room} seat={seat} runAction={runAction} />
+        <RestartButton room={room} currentUser={currentUser} updateRoom={updateRoom} />
       )}
 
-      <Scoreboard room={room} role={role} />
-      <RoundResult room={room} seat={seat} runAction={runAction} onQuit={onQuit} />
+      <Scoreboard room={room} myRole={myRole} />
+      <RoundResult room={room} currentUser={currentUser} updateRoom={updateRoom} onQuit={onQuit} />
     </main>
   );
 }

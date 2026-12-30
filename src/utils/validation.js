@@ -11,10 +11,10 @@ export function checkPlayerName(value) {
   return '';
 }
 
-export function checkRoomCode(code) {
-  if (code === '') return `Please enter the ${ROOM_CODE_LENGTH}-character room code.`;
-  if (code.length !== ROOM_CODE_LENGTH) {
-    return `The room code has ${ROOM_CODE_LENGTH} characters (now ${code.length}).`;
+export function checkRoomCode(roomCode) {
+  if (roomCode === '') return `Please enter the ${ROOM_CODE_LENGTH}-character room code.`;
+  if (roomCode.length !== ROOM_CODE_LENGTH) {
+    return `The room code has ${ROOM_CODE_LENGTH} characters (now ${roomCode.length}).`;
   }
   return '';
 }

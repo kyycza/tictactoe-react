@@ -6,22 +6,22 @@ function cleanCode(text) {
   return text.replace(/[^A-Za-z0-9]/g, '').toUpperCase();
 }
 
-export default function CodeBoxes({ characters, isReadOnly = false, hasFocus = false, onChange, onEnter }) {
+export default function RoomCodeInput({ codeLetters, isReadOnly = false, hasFocus = false, onChange, onEnter }) {
   function handleChange(event, position) {
-    const character = cleanCode(event.target.value);
-    const nextCharacters = characters.slice();
-    nextCharacters[position] = character;
-    onChange(nextCharacters);
+    const letter = cleanCode(event.target.value);
+    const nextCodeLetters = codeLetters.slice();
+    nextCodeLetters[position] = letter;
+    onChange(nextCodeLetters);
 
     const nextBox = event.target.nextElementSibling;
-    if (character && nextBox) nextBox.focus();
+    if (letter && nextBox) nextBox.focus();
   }
 
   function handleKeyDown(event, position) {
     const previousBox = event.target.previousElementSibling;
     const nextBox = event.target.nextElementSibling;
     if (event.key === 'Enter' && onEnter) onEnter();
-    if (event.key === 'Backspace' && !characters[position] && previousBox) previousBox.focus();
+    if (event.key === 'Backspace' && !codeLetters[position] && previousBox) previousBox.focus();
     if (event.key === 'ArrowLeft' && previousBox) previousBox.focus();
     if (event.key === 'ArrowRight' && nextBox) nextBox.focus();
   }
@@ -48,7 +48,7 @@ export default function CodeBoxes({ characters, isReadOnly = false, hasFocus = f
           aria-label={`Room code character ${position + 1}`}
           readOnly={isReadOnly}
           autoFocus={hasFocus && position === 0}
-          value={characters[position]}
+          value={codeLetters[position]}
           onChange={(event) => handleChange(event, position)}
           onKeyDown={(event) => handleKeyDown(event, position)}
           onPaste={handlePaste}

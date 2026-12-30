@@ -26,6 +26,6 @@ export function isBoardEmpty(board) {
   return board.every((mark) => mark === '');
 }
 
-export function otherRole(role) {
+export function getOpponentRole(role) {
   return role === 'X' ? 'O' : 'X';
 }

@@ -1,26 +1,26 @@
 import { saveMove } from '../../../api/gameApi.js';
 import { getRoom } from '../../../api/roomApi.js';
+import { saveGameInfo } from '../../../utils/browserStorage.js';
 import { formatDateSave } from '../../../utils/gameRecord.js';
-import { getPlayer } from '../../../utils/room.js';
-import { saveGameInfo } from '../../../utils/storage.js';
+import { getPlayer } from '../../../utils/roomHelpers.js';
 
-export async function playMove(room, seat, index) {
+export async function playMove(room, currentUser, index) {
   await saveMove({
     gameid: room.gameid,
-    playerid: seat.playerid,
-    playerName: getPlayer(room, seat.role).playerName,
-    symbol: seat.role,
+    playerid: currentUser.playerid,
+    playerName: getPlayer(room, currentUser.role).playerName,
+    symbol: currentUser.role,
     location: index,
     datesave: formatDateSave(new Date()),
   });
 
   saveGameInfo(room.gameid, {
-    room: seat.code,
+    room: currentUser.roomCode,
     players: {
       X: { name: room.playerX.playerName, character: room.playerX.character },
       O: { name: room.playerO.playerName, character: room.playerO.character },
     },
   });
 
-  return getRoom(seat.code);
+  return getRoom(currentUser.roomCode);
 }

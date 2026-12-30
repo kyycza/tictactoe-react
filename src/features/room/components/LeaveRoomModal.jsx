@@ -1,7 +1,7 @@
 import ConfirmModal from '../../../components/ConfirmModal.jsx';
 
-function getTexts(role, code, isInGame) {
-  if (isInGame && role === 'spectator') {
+function getTexts(myRole, roomCode, isInGame) {
+  if (isInGame && myRole === 'spectator') {
     return {
       title: 'STOP WATCHING?',
       message: "You'll leave this room. The players can keep playing.",
@@ -17,15 +17,15 @@ function getTexts(role, code, isInGame) {
   }
 
   const lobbyMessages = {
-    X: `You're the host. Leaving closes room ${code} for everyone.`,
-    O: `You can join again with code ${code} while the room is open.`,
+    X: `You're the host. Leaving closes room ${roomCode} for everyone.`,
+    O: `You can join again with code ${roomCode} while the room is open.`,
     spectator: "You'll stop watching this room.",
   };
-  return { title: 'LEAVE THE LOBBY?', message: lobbyMessages[role], confirmText: 'LEAVE' };
+  return { title: 'LEAVE THE LOBBY?', message: lobbyMessages[myRole], confirmText: 'LEAVE' };
 }
 
-export default function LeaveRoomModal({ seat, isInGame, onConfirm, onCancel }) {
-  const texts = getTexts(seat.role, seat.code, isInGame);
+export default function LeaveRoomModal({ currentUser, isInGame, onConfirm, onCancel }) {
+  const texts = getTexts(currentUser.role, currentUser.roomCode, isInGame);
 
   return (
     <ConfirmModal

@@ -1,6 +1,6 @@
 import FormField from './FormField.jsx';
 
-export default function NameField({ value, error, onChange, onEnter }) {
+export default function PlayerNameInput({ value, error, onChange, onEnter }) {
   function handleKeyDown(event) {
     if (event.key === 'Enter') onEnter();
   }

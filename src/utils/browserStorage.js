@@ -1,13 +1,13 @@
-export function saveSeat(seat) {
-  sessionStorage.setItem('seat', JSON.stringify(seat));
+export function saveCurrentUser(newUser) {
+  sessionStorage.setItem('currentUser', JSON.stringify(newUser));
 }
 
-export function getSavedSeat() {
-  return JSON.parse(sessionStorage.getItem('seat'));
+export function getSavedUser() {
+  return JSON.parse(sessionStorage.getItem('currentUser'));
 }
 
-export function clearSeat() {
-  sessionStorage.removeItem('seat');
+export function clearCurrentUser() {
+  sessionStorage.removeItem('currentUser');
 }
 
 function getSavedGames() {
@@ -28,7 +28,7 @@ export function getSavedRooms() {
   Object.entries(getSavedGames()).forEach(([gameid, info]) => {
     if (!rooms[info.room]) {
       const names = `${info.players.X.name} vs ${info.players.O.name}`;
-      rooms[info.room] = { code: info.room, names, gameids: [] };
+      rooms[info.room] = { roomCode: info.room, names, gameids: [] };
     }
     rooms[info.room].gameids.unshift(gameid);
   });
