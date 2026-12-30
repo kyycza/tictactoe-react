@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
-import { markAway } from './api/roomApi.js';
+import { useState } from 'react';
 import ToastMessages from './components/ToastMessages.jsx';
 import HomePage from './features/home/HomePage.jsx';
 import RoomEndedModal from './features/room/components/RoomEndedModal.jsx';
+import useAwayStatus from './features/room/hooks/useAwayStatus.js';
 import RoomPage from './features/room/RoomPage.jsx';
 import { clearCurrentUser, getSavedUser, saveCurrentUser } from './utils/browserStorage.js';
 
@@ -10,17 +10,7 @@ export default function App() {
   const [currentUser, setCurrentUser] = useState(getSavedUser);
   const [page, setPage] = useState(currentUser ? 'room' : 'home');
   const [endedRoom, setEndedRoom] = useState(null);
-
-  useEffect(() => {
-    if (!currentUser || currentUser.role === 'spectator') return;
-
-    function handlePageHide() {
-      markAway(currentUser.roomCode, currentUser.playerid);
-    }
-
-    window.addEventListener('pagehide', handlePageHide);
-    return () => window.removeEventListener('pagehide', handlePageHide);
-  }, [currentUser]);
+  useAwayStatus(currentUser);
 
   function goTo(nextPage) {
     window.history.pushState(null, '', `#${nextPage}`);
