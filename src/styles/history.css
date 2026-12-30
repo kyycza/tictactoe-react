@@ -18,6 +18,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: safe center;
   gap: 14px;
 }
 
@@ -189,7 +190,7 @@ button.history-item:hover {
   letter-spacing: 0.12em;
   opacity: 0.85;
 }
-#watchReplay-history {
+.btn.watch-replay {
   flex: none;
   width: min(320px, 100%);
 }
@@ -208,7 +209,7 @@ button.history-item:hover {
   font-weight: 900;
   color: var(--role-text);
 }
-#replay-history.is-grey {
+.replay-button.is-grey {
   background: transparent !important;
   color: rgba(255, 255, 255, 0.45) !important;
   border-color: rgba(255, 255, 255, 0.35) !important;
@@ -225,5 +226,63 @@ button.history-item:hover {
   .history-badge {
     min-width: 34px;
     height: 34px;
+  }
+}
+
+.history-title,
+.history-subtitle {
+  display: block;
+}
+.games-table {
+  width: 100%;
+  border-spacing: 0 8px;
+  color: var(--text-dark);
+  font-size: 13px;
+}
+.games-table th {
+  padding: 0 12px;
+  color: #ffffff;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-align: left;
+}
+.games-table td {
+  padding: 8px 12px;
+  background: #ffffff;
+}
+.games-table td:first-child {
+  width: 62px;
+  border-radius: 12px 0 0 12px;
+}
+.games-table td:last-child {
+  border-radius: 0 12px 12px 0;
+}
+.games-table .is-clickable {
+  cursor: pointer;
+}
+.games-table .is-clickable:hover td {
+  background: var(--input-field);
+}
+.games-table-result {
+  font-size: 14px;
+  font-weight: 700;
+}
+.pagination {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .games-table td,
+  .games-table th {
+    padding: 6px;
+  }
+  .games-table td:first-child {
+    width: 46px;
   }
 }
