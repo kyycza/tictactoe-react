@@ -101,13 +101,7 @@ img {
   outline: 3px solid var(--main-button);
   outline-offset: 3px;
 }
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-}
+
 .icon {
   width: 16px;
   height: 16px;

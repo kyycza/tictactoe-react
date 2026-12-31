@@ -11,7 +11,7 @@ import SpectateModal from './components/SpectateModal.jsx';
 export default function HomePage({ onRoomCreated, onRoomCancelled, onEnterRoom }) {
   const [openModal, setOpenModal] = useState('');
 
-  function closeModal() {
+  function handleCloseModal() {
     setOpenModal('');
   }
 
@@ -47,12 +47,12 @@ export default function HomePage({ onRoomCreated, onRoomCancelled, onEnterRoom }
           onRoomCreated={onRoomCreated}
           onRoomCancelled={onRoomCancelled}
           onEnterRoom={onEnterRoom}
-          onClose={closeModal}
+          onClose={handleCloseModal}
         />
       )}
-      {openModal === 'join' && <JoinRoomModal onEnterRoom={onEnterRoom} onClose={closeModal} />}
-      {openModal === 'spectate' && <SpectateModal onEnterRoom={onEnterRoom} onClose={closeModal} />}
-      {openModal === 'howToPlay' && <HowToPlayModal onClose={closeModal} />}
+      {openModal === 'join' && <JoinRoomModal onEnterRoom={onEnterRoom} onClose={handleCloseModal} />}
+      {openModal === 'spectate' && <SpectateModal onEnterRoom={onEnterRoom} onClose={handleCloseModal} />}
+      {openModal === 'howToPlay' && <HowToPlayModal onClose={handleCloseModal} />}
     </>
   );
 }

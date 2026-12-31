@@ -12,9 +12,9 @@ import useRoom from './hooks/useRoom.js';
 export default function RoomPage({ currentUser, onExit, onRoomEnded }) {
   const { room, updateRoom } = useRoom(currentUser, onRoomEnded);
   const [isLeaving, setIsLeaving] = useState(false);
-  useBackButton(askToLeave);
+  useBackButton(handleLeaveRequest);
 
-  function askToLeave() {
+  function handleLeaveRequest() {
     setIsLeaving(true);
   }
 
@@ -47,9 +47,9 @@ export default function RoomPage({ currentUser, onExit, onRoomEnded }) {
   return (
     <>
       {room.gameid ? (
-        <GamePage room={room} currentUser={currentUser} updateRoom={updateRoom} onQuit={askToLeave} />
+        <GamePage room={room} currentUser={currentUser} updateRoom={updateRoom} onQuit={handleLeaveRequest} />
       ) : (
-        <LobbyPage room={room} currentUser={currentUser} updateRoom={updateRoom} onBack={askToLeave} />
+        <LobbyPage room={room} currentUser={currentUser} updateRoom={updateRoom} onBack={handleLeaveRequest} />
       )}
       {isLeaving && (
         <LeaveRoomModal

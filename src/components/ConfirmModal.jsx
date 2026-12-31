@@ -1,6 +1,15 @@
 import Modal from './Modal.jsx';
 
-export default function ConfirmModal({ id, title, message, confirmText, cancelText, isDanger = false, onConfirm, onCancel }) {
+export default function ConfirmModal({
+  id,
+  title,
+  message,
+  confirmText,
+  cancelText,
+  isDanger = false,
+  onConfirm,
+  onCancel,
+}) {
   const actions = (
     <>
       <button type="button" className="btn btn-secondary" autoFocus onClick={onCancel}>
