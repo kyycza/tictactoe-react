@@ -6,6 +6,7 @@ This is the React version of my original HTML, CSS and JavaScript game. The desi
 
 - **React** 19 (function components and hooks)
 - **Vite** 8
+- **STOMP.js** 7 (live updates through WebSocket)
 - **Backend** [Tic Tac Toe Web Service (Spring Boot)](https://github.com/kyycza/tictactoe-springboot-ws)
 
 ## How to run
@@ -20,10 +21,11 @@ cd tictactoe-react
 npm install
 ```
 
-**2. Create a `.env` file** in the project folder, next to `package.json`, with this line:
+**2. Create a `.env` file** in the project folder, next to `package.json`, with these lines:
 
 ```
 VITE_API_URL=http://localhost:8081/api/v1
+VITE_WS_URL=ws://localhost:8081/ws
 ```
 
 `.env` is not in the repository. `.env.example` shows which values are needed.
@@ -118,13 +120,13 @@ App
 | Custom hooks | Long room logic is kept outside the page | `useRoom.js` |
 | Conditional rendering | Shows the lobby or the game, and opens pop-ups only when needed | `RoomPage.jsx` |
 | Lists and keys | Players and games use their IDs as keys | `GamesTable.jsx` |
-| Environment variable | The backend address comes from `.env` | `apiClient.js` |
+| Environment variables | The backend addresses come from `.env` | `apiClient.js`, `roomSocket.js` |
 
 ## Custom hooks
 
 | Hook | What it does | Used in |
 |---|---|---|
-| `useRoom` | Loads the room every second and sends changes to the server | `RoomPage` |
+| `useRoom` | Loads the room when it changes and sends updates to the server | `RoomPage` |
 | `useBackButton` | Asks before leaving when the browser's Back button is pressed | `RoomPage` |
 | `useAwayStatus` | Tells the server when the page is closed or refreshed | `App` |
 
@@ -140,10 +142,21 @@ App
 
 All paths start with the value of `VITE_API_URL`. When a request fails with 400, 404 or 500, the app shows an error message.
 
+## Live updates
+
+The app uses WebSocket (STOMP) so both players see changes right away.
+
+1. `useRoom` listens to `/topic/rooms/{code}` while the player is in a room.
+2. The server sends a message when the room changes or a move is saved.
+3. The app loads the room again and shows the new board.
+
+The app also loads the room every 5 seconds. This keeps the game working if the connection is lost, and lets the server remove a player who has been away for too long.
+
 ## Why I built it this way
 
 - **Folders by feature.** Everything about one screen is in one place, so it is easy to find and change.
 - **The server keeps the room.** Both players load the same room from the backend, so they always see the same board and score.
+- **WebSocket only tells the app that something changed.** The room is always loaded through the REST service, so there is only one way to update the screen.
 - **The winner is not saved in state.** It comes from the room, so it can never be different from the board.
 - **State stays close to where it is used.** Only the current user, the page and the ended room are in `App`, because more than one page needs them.
 - **Custom hooks only for long logic.** Short effects stay inside their component.

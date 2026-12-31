@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { getRoom, markBack } from '../../../api/roomApi.js';
+import { listenToRoom } from '../../../api/roomSocket.js';
 import { getPlayer, wasRemovedFromRoom } from '../../../utils/roomHelpers.js';
 import { showToast } from '../../../utils/toast.js';
 import { getRoomChangeMessages } from '../helpers/roomChangeMessages.js';
 
-const RELOAD_TIME_MS = 1000;
+const RELOAD_TIME_MS = 5000;
 
 export default function useRoom(currentUser, onRoomEnded) {
   const [rooms, setRooms] = useState({ room: null, previousRoom: null });
@@ -49,6 +50,14 @@ export default function useRoom(currentUser, onRoomEnded) {
       clearTimeout(timer);
     };
   }, [currentUser, reloadCount, onRoomEnded]);
+
+  useEffect(() => {
+    function handleRoomChange() {
+      setReloadCount((count) => count + 1);
+    }
+
+    return listenToRoom(currentUser.roomCode, handleRoomChange);
+  }, [currentUser.roomCode]);
 
   useEffect(() => {
     if (!room) return;
