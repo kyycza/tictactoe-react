@@ -56,7 +56,7 @@ Then open <http://localhost:5173>. The backend only accepts this address, so kee
 ```
 src/
   api/          Calls to the Spring Boot service
-  assets/       Images
+  assets/       Images and fonts
   components/   Components shared by many features
   features/
     home/       Home page and its pop-ups
@@ -103,6 +103,22 @@ App
 │   └── Replay → ReplayBoard → ReplaySquare
 └── RoomEndedModal
 ```
+
+## React concepts used
+
+| Concept | How it is used | Example |
+|---|---|---|
+| Function components | Every part of the screen is a function that returns JSX, one per file | `Square.jsx` |
+| Props | Data goes down from parent to child, and clicks go back up through functions like `onSquareClick` | `GamePage` → `Board` → `Square` |
+| State (`useState`) | Data that changes the screen, such as the open pop-up | `HomePage.jsx` |
+| Updating without mutation | Arrays are copied first, then changed | `RoomCodeInput.jsx` |
+| Lifting state up | The current user is kept in `App` because many pages need it | `App.jsx` |
+| Event handlers | A move is saved when a square is clicked | `GamePage.jsx` |
+| Side effects (`useEffect`) | Loading data and timers, with cleanup | `useRoom.js`, `Replay.jsx` |
+| Custom hooks | Long room logic is kept outside the page | `useRoom.js` |
+| Conditional rendering | Shows the lobby or the game, and opens pop-ups only when needed | `RoomPage.jsx` |
+| Lists and keys | Players and games use their IDs as keys | `GamesTable.jsx` |
+| Environment variable | The backend address comes from `.env` | `apiClient.js` |
 
 ## Custom hooks
 
