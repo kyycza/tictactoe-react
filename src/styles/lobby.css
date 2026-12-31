@@ -97,7 +97,7 @@
 .lobby-card.is-mine .ready-pill {
   cursor: pointer;
 }
-.lobby-card.is-mine .ready-pill:hover {
+.lobby-card.is-mine:not(.is-ready) .ready-pill:hover {
   background: #d5f0dc;
 }
 .lobby-card.is-ready .ready-pill {
